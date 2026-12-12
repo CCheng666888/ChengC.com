@@ -3,6 +3,15 @@
   const STORAGE_KEY = 'chengc_posts';
   const DEFAULT_POSTS = [
   {
+    "id": "chark-web-launch",
+    "title": "Chark 网页端上线：在浏览器里和 Chark 聊天",
+    "category": "life",
+    "content": "Chark 第一次有了能直接在浏览器里用的网页端：邮箱验证码登录，可在 1.5 / 1.4 / 1.3 三个版本间切换，某个模型服务卡住时自动换到备用供应商；聊天记录按账号存在云端，可回看或删除。目前是纯文本对话，图像、文件能力与客户端仍在推进。",
+    "date": "2026/12/12",
+    "builtin": true,
+    "url": "posts/chark-web-launch.html"
+  },
+  {
     "id": "whale-chan-qq",
     "title": "把一只大肥鱼养进 QQ",
     "category": "life",

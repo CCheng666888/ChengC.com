@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-paper-theme>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f24">
+  <title>Chark 网页端上线 · ChenC 的萤火通讯</title>
+  <meta name="description" content="Chark 第一次有了能直接在浏览器里用的网页端：邮箱验证码登录，1.5 / 1.4 / 1.3 三个版本在多家模型服务之间自动故障切换，聊天记录按账号存在云端。这篇记一下它现在能做什么、怎么搭的、踩了哪些坑。">
+  <!-- delivery:start -->
+  <link rel="stylesheet" href="../css/delivery-5ced4bb1e45f.css" data-sources="css/secret-arcade.css css/contact.css css/navigation.css css/night-lake.css css/site-refinements.css css/paper-theme.css">
+  <script data-theme-source="js/theme.js">(() => {
+  'use strict';
+  const paperPage = document.documentElement.hasAttribute('data-paper-theme');
+  const fallback = () => 'light';
+  let preference = null;
+  try { preference = localStorage.getItem('theme'); } catch {}
+  if (!['light', 'dark'].includes(preference)) preference = null;
+  function apply(theme) {
+    document.documentElement.classList.toggle('light', theme === 'light');
+    document.documentElement.classList.toggle('dark', theme !== 'light');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = paperPage ? (theme === 'light' ? '#f5f3ee' : '#171e1b') : (theme === 'light' ? '#f3f7f5' : '#0b2431');
+    document.querySelectorAll('#themeToggle, #articleTheme').forEach(button => {
+      button.setAttribute('aria-label', theme === 'light' ? '切换深色主题' : '切换浅色主题');
+    });
+  }
+  apply(preference || fallback());
+  document.documentElement.classList.add('js');
+  function connect() {
+    apply(preference || fallback());
+    document.querySelectorAll('#themeToggle, #articleTheme').forEach(button => {
+      button.addEventListener('click', () => {
+        preference = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        apply(preference);
+        try { localStorage.setItem('theme', preference); } catch {}
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', connect);
+  else connect();
+})();</script>
+  <script defer src="../js/navigation.js?v=ab7985e942a9"></script>
+  <!-- delivery:end -->
+</head>
+<body class="contact-page paper-theme">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="pixel-stars" aria-hidden="true"></div>
+  <header class="contact-header">
+    <a class="contact-brand" href="../index.html">ChenC<span>.</span></a>
+    <span class="header-frequency">FIREFLY FREQUENCY / 05</span>
+    <a class="back-link" href="../index.html#blog">返回博客</a>
+  </header>
+  <main id="main" class="contact-main">
+    <div class="page-label"><span class="pixel-cross" aria-hidden="true">✦</span><span>一篇关于把 Chark 搬上浏览器的折腾记录</span><span class="label-code">CHENC / POST</span></div>
+    <h1>Chark 网页端上线<span class="heading-dot" aria-hidden="true">.</span></h1>
+    <section class="firefly-window" aria-labelledby="articleTitle">
+      <div class="window-bar">
+        <span class="window-name"><span class="window-mark" aria-hidden="true"></span>萤火通讯 · 技术手记</span>
+        <div class="window-controls">
+          <a class="window-return" href="../index.html#blog" aria-label="关闭手记，返回博客">×</a>
+        </div>
+      </div>
+      <div class="window-body" style="display:block;border-left:0;border-right:0">
+        <div class="article-body" id="articleTitle">
+          <header class="article-head">
+            <p class="channel-label"><span aria-hidden="true">[</span> CHARK / 网页端上线记录 <span aria-hidden="true">]</span></p>
+            <h2>从邮箱验证码登录，到三个版本自动切换、云端聊天记录</h2>
+            <p class="article-meta"><time datetime="2026-12-12">2026 年 12 月 12 日</time><span>约 6 分钟阅读</span><span>Chark · AI 助手 · 网页端</span></p>
+          </header>
+
+          <p>平时学习、写代码、整理资料，总免不了和 AI 助手打交道。用得多了会觉得，市面上的产品要么功能堆得太满，要么不太贴合自己的使用习惯。与其到处凑合，不如自己动手搭一个顺手的。Chark 就是在这个想法下一点点折腾出来的——介绍站、下载区、邮箱验证码、本地客户端，前前后后做了不少。这次终于补上了其中最直接的一块：一个能在浏览器里打开、登录后就能聊天的网页端。12 月 12 日，这个网页端正式上线。这篇就记一下它现在到底能做什么、背后怎么搭的，以及哪些能力还没跟上。</p>
+
+          <h3>先说说它现在能做什么</h3>
+          <p>打开 <a href="https://ai.chenc.com.cn/app/" target="_blank" rel="noopener noreferrer">https://ai.chenc.com.cn/app/</a> ，没登录时只会看到一个简单的门：点「邮箱登录」跳到认证页，输入邮箱、收取验证码，验证通过后回到聊天界面，以后用同一邮箱登录即可，不用另设密码。</p>
+          <p>进去之后是一个干净的对话页：中间是消息流，底部是输入框，左侧可以展开历史对话。输入框下方有一条工具行，左下角是版本选择，1.5、1.4、1.3 三个选项随时切换，右下角是发送按钮；聊过的对话按账号保存在云端，侧栏里能回看、继续聊，也能删掉，退出登录后这一页就不再显示内容。</p>
+          <p>有一点要先讲清楚：<strong>目前网页端只有纯文本对话</strong>，没有图片上传、没有文件分析，也没有语音。至于图像理解、文件分析、离线推理这些能力，属于 Chark 整体产品（本地和客户端形态），还没有搬到这个网页端上，别在网页端里找它们。客户端也还在继续推进，网页端则是第一个在浏览器里打开就能用的入口。</p>
+
+          <h3>三个版本，其实是三条会自动换路的链路</h3>
+          <p>网页端对外只暴露 Chark 自己的版本号 1.5 / 1.4 / 1.3，不直接显示背后是哪家模型。每个版本在服务端都优先接一条主流大模型接口：1.5、1.4、1.3 各自对应一条首选链路；首选服务报错、限流或者超时，就按顺序自动切到链上其余已经配置好的供应商，另外还备了几家公开的大模型服务作为兜底，没有配置密钥的供应商会自动跳过。</p>
+          <p>这样设计的原因很实际：这些接口大多有免费额度，但稳定性和限流策略都不受我控制，只押在一家上，对话随时可能断掉。把几家串成一条链、失败了自动换路，某个供应商抽风时，用户那边最多看到「Chark 正在思考」，而不是一个冷冰冰的报错。</p>
+          <p>为了让用户始终面对同一个 Chark，我还做了两层身份统一。一层是系统提示词，要求它只承认自己是 Chark、由我开发运营，不提及任何底层模型或厂商；另一层是输出层的正则过滤，万一回复里漏出了厂商名或模型名，会被统一替换成 Chark。所以无论背后这次实际走的是哪一家，屏幕上的它都还是同一个 Chark。</p>
+
+          <h3>登录和聊天记录：不存密码，记录按邮箱隔离</h3>
+          <p>登录走的是主站同一套邮箱验证码认证服务，服务端不保存密码。登录态用带 <code>__Host-</code> 前缀的 Cookie 维持，带 Secure、HttpOnly、SameSite=Lax 标记，只在认证域名下发送，前端脚本读不到。</p>
+          <p>聊天记录存在 Cloudflare KV 里，按登录邮箱严格隔离：每个账号有一个对话索引，最多保留 50 段对话；每段对话是一个独立文档，最多 100 条消息（user、assistant 交替，约 50 个来回），单条消息会截断到 8000 字，整段累计还有 48KB 的大小上限。保存时自动用第一条用户消息生成对话标题（取前 40 个字），超过保留数量时，最旧的对话文档会被清理掉，避免把存储撑爆。</p>
+          <p>安全上也做了几道边界：接口校验 Origin，只允许来自 ai.chenc.com.cn 和同源的请求，跨域带凭证的 CORS 白名单也收得很紧；所有模型服务的密钥都放在服务端环境变量里，前端拿不到；发给模型的只有对话文本，用户邮箱、凭证和本地资料都不会进入请求体。用量统计只在服务端按天、版本和供应商计数，不会把供应商信息返回给前端。</p>
+
+          <h3>几处调顺的小坎</h3>
+          <p>第一处是思考 token 占额度。有些推理模型的思考过程也会消耗 token、占用 max_tokens 上限，一开始把上限设成 768，思考稍长就会把额度占满、返回空回复；后来把上限放宽到 2048，空回复明显少了。</p>
+          <p>第二处是故障切换的判定。不是所有错误都该立刻换下一家：遇到 429 限流要先标记成「繁忙」，其余错误才继续尝试链上的下一个供应商；如果是用户主动取消了请求，就直接结束，不再做无谓的切换。</p>
+          <p>第三处是存储容量的边界。KV 的单值大小和写入都有限制，所以给每段对话的消息条数、单条长度、总字节数和索引条数都设了上限，超了就拒绝或清理，而不是让一段超长对话把整个存储拖垮。</p>
+          <p>还有一个小设计是定时开放。给网页端设了一个开放时间（北京时间 12 月 12 日零点）：到点之前接口返回 closed 状态，页面提示尚未开放，到点后自动放行，不用为了开关访问再改代码、重新部署。界面层面，12 月 10 日还把网页端重做了一版视觉：暖白底色配一个陶土色强调色、圆角卡片和柔和阴影，补了暗色模式，以及「正在思考 / 出错 / 内容被截断」几种状态提示，让等待和异常都更清楚。</p>
+
+          <h3>接下来做什么</h3>
+          <p>网页端只是第一步。接下来会先把文本对话和云端记录打磨得更稳，再考虑把图像、文件这类能力按合适的方式接进来——这些在 Chark 整体产品里已经有基础，但搬到网页端需要重新处理安全和容量问题，不会为了赶进度硬上。客户端也在继续推进，有进展会在这篇博客和首页动态里同步。</p>
+          <p>体验地址再放一次：<a href="https://ai.chenc.com.cn/app/" target="_blank" rel="noopener noreferrer">https://ai.chenc.com.cn/app/</a>（邮箱验证码登录）。主站是纯静态页面，没有评论区，用的时候遇到 Bug、或者有什么想要的功能，直接通过网站联系页上的邮箱或 QQ 找我就行，每条反馈都会看。</p>
+
+          <blockquote class="article-quote">自己搭助手的乐趣，大概不在于做出一个多厉害的模型，而在于把「它今天又能稳稳回我一句」这件小事，一点点调顺。</blockquote>
+        </div>
+      </div>
+      <div class="window-bottom"><span class="mechanical-ticks" aria-hidden="true">▰ ▰ ▰</span><span>把微小的光，留给明天。</span><span class="bottom-code" aria-hidden="true">TYPE-VII</span></div>
+    </section>
+    <div class="contact-strip">
+      <div>
+        <p class="contact-kicker">NEXT STOP / 下一站</p>
+        <h2>回到博客列表</h2>
+        <p>这里记录我正在做的项目、学过的笔记和日常琐事。</p>
+      </div>
+      <a class="pixel-link" href="../index.html#blog"><span>↗</span>返回博客<small>全部文章</small></a>
+    </div>
+  </main>
+  <footer class="contact-footer"><span>© 2026 ChenC</span><a class="back-link" href="whale-chan-qq.html" style="padding:0">上一篇：把一只大肥鱼养进 QQ</a><span class="footer-sign">愿此行，终抵群星。</span></footer>
+</body>
+</html>
