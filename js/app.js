@@ -3,6 +3,60 @@
   const STORAGE_KEY = 'chengc_posts';
   const DEFAULT_POSTS = [
   {
+    "id": "he-yi-wei-bei",
+    "title": "何以为“贝”",
+    "category": "life",
+    "content": "从“财、货、购、贸”到“贤、质、责、赠、赏”，一枚小小的贝壳里藏着中国人的财富哲学：器物之财之外，更有品性、担当与分享的重量。",
+    "date": "2026/12/16",
+    "builtin": true,
+    "url": "posts/he-yi-wei-bei.html"
+  },
+  {
+    "id": "xiyu-yu-haifeng",
+    "title": "在细雨与海风之间",
+    "category": "life",
+    "content": "东亚人并非不善表达爱，只是习惯把深情化作绵长无声的细雨。农耕的守候与海洋的坦率并不对立，成熟的爱既要有长久陪伴的定力，也要有及时说出口的勇气。",
+    "date": "2026/12/16",
+    "builtin": true,
+    "url": "posts/xiyu-yu-haifeng.html"
+  },
+  {
+    "id": "shijian-zhishi-liubai",
+    "title": "时间只是留白",
+    "category": "life",
+    "content": "“时间会治愈一切”更像一句温柔的宽慰。时间本身并无治愈的力量，真正让人走出伤痛的，是在时间里主动生出的觉醒、接纳与重建；时间递来一张白纸，执笔的始终是自己。",
+    "date": "2026/12/16",
+    "builtin": true,
+    "url": "posts/shijian-zhishi-liubai.html"
+  },
+  {
+    "id": "mingzhi-cibudayi",
+    "title": "明知词不达意，依然奔赴表达",
+    "category": "life",
+    "content": "语言注定无法完整承载心意，可表达的意义正在于向内澄清自己、向外抵达他人、向远留出理解的缝隙。哪怕只传达七分，那份“我愿意向你敞开”的信号，本身就已抵达。",
+    "date": "2026/12/16",
+    "builtin": true,
+    "url": "posts/mingzhi-cibudayi.html"
+  },
+  {
+    "id": "zhenglong-jiangsi",
+    "title": "在升温的蒸笼里，别只顾着吞咽姜丝",
+    "category": "life",
+    "content": "蒸笼里的螃蟹把姜丝当成自救，却在麻木中错失觉醒。人也常常用短视频、消费刺激等廉价慰藉敷衍深层焦虑；真正的清醒，是郑重对待“不舒服”，看清处境、直面根源。",
+    "date": "2026/12/16",
+    "builtin": true,
+    "url": "posts/zhenglong-jiangsi.html"
+  },
+  {
+    "id": "mingyue-ben-wusi",
+    "title": "明月本无私，何必向影求",
+    "category": "life",
+    "content": "“独不照我”与“不独照我”之痛，都源于把自我价值拴在明月的垂青上。明月高悬而无私，成熟是在冷落时自持、在共享时坦荡，不必借月色证明自己的光芒。",
+    "date": "2026/12/16",
+    "builtin": true,
+    "url": "posts/mingyue-ben-wusi.html"
+  },
+  {
     "id": "chark-web-launch",
     "title": "Chark 网页端上线：在浏览器里和 Chark 聊天",
     "category": "life",
