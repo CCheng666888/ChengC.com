@@ -1,0 +1,36 @@
+/* The canvas floats over the journal. Only the ledge, figures and controls accept input. */
+.home-page #about:has(> .snow-ledge:not([hidden]):not(.is-folded)) {margin-block:118px 113px}
+.home-page footer > #snowFooter {position:absolute; left:0; top:-1px; width:100%}
+.snow-ledge {position:relative; height:0; z-index:3; color:var(--paper-ink); --snow-ink:#376478; --snow-glass:#f5fbff; --snow-stroke:#bad5e2}
+.dark .snow-ledge {--snow-ink:#d2eefa; --snow-glass:#243740; --snow-stroke:#597480}
+.snow-ledge [hidden],.snow-ledge.is-folded :is(canvas,.snow-bed,.snow-target,.snow-note) {display:none}
+.snow-ledge canvas {position:absolute; display:block; pointer-events:none; width:100%; left:0; bottom:-3px; max-width:none}
+.snow-ledge button {appearance:none; border:0; padding:0; border-radius:0; background:none; cursor:pointer; color:inherit; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none}
+.snow-ledge button:focus-visible {outline:2px solid var(--paper-accent); outline-offset:3px}
+.snow-ledge .snow-bed,.snow-ledge .snow-target {position:absolute; touch-action:none; cursor:grab; -webkit-touch-callout:none}
+.snow-ledge .snow-bed {inset:auto 6px 0; height:26px; border-radius:10px}
+.snow-ledge .snow-target {left:0; top:0; border-radius:45%}
+.snow-ledge.is-dragging :is(.snow-bed,.snow-target) {cursor:grabbing}
+.snow-ledge .snow-note {position:absolute; pointer-events:none; color:var(--paper-muted); font-size:12px; line-height:1.6; letter-spacing:.04em; white-space:nowrap; left:50%; bottom:36px; transform:translateX(-50%); transition:opacity .22s}
+.snow-ledge.is-played .snow-note,.snow-ledge.is-dragging .snow-note {opacity:0}
+.snow-ledge .snow-toggle {position:absolute; right:6px; bottom:6px; z-index:2; width:34px; height:34px; display:grid; place-items:center; border:1px solid var(--snow-stroke); border-radius:50%; background:var(--snow-glass); color:var(--snow-ink); box-shadow:0 2px 5px #27455412}
+.snow-ledge .snow-toggle::before {content:""; position:absolute; inset:-5px}
+.snow-ledge .snow-toggle svg {transition:transform .3s}
+.snow-ledge .snow-toggle:is(:hover,[aria-expanded="true"]) svg {transform:rotate(30deg)}
+.snow-ledge .snow-toggle:is(:hover,[aria-expanded="true"]) {border-color:var(--snow-ink)}
+.snow-ledge.is-folded .snow-toggle {bottom:9px; background:var(--paper-bg); border-color:var(--paper-line); color:var(--paper-muted); box-shadow:none}
+.snow-ledge.is-folded .snow-toggle::after {content:""; position:absolute; width:21px; height:1.5px; background:currentColor; transform:rotate(-45deg)}
+.snow-ledge .snow-controls {position:absolute; z-index:4; bottom:51px; right:4px; width:min(206px,95%); border:1px solid var(--paper-line); border-radius:13px; background:var(--paper-bg); color:var(--paper-ink); padding:7px; box-shadow:0 8px 30px #15271919; font-size:13px}
+.snow-controls button {padding:9px 11px; text-align:left; width:100%; border-radius:7px; line-height:1.6}
+.snow-weather {display:flex; background:var(--paper-panel); padding:3px; border-radius:9px; margin-bottom:4px}
+.snow-weather button {text-align:center; padding:6px 0}
+.snow-controls button:hover {background-color:var(--paper-panel); color:var(--paper-accent)}
+.snow-controls [aria-pressed=true] {background:var(--paper-bg); box-shadow:0 1px 4px #20324016; color:var(--snow-ink); font-weight:600}
+@media (max-width:650px) {
+  .home-page #about:has(> .snow-ledge:not([hidden]):not(.is-folded)) {margin-top:109px; margin-bottom:105px}
+  .snow-ledge .snow-toggle {right:2px; bottom:7px}
+  .snow-ledge .snow-note {font-size:11px; left:43%; bottom:43px}
+  .snow-ledge .snow-bed {height:34px}
+}
+@media (prefers-reduced-motion:reduce) {.snow-ledge * {transition:none!important}}
+@media print {.snow-ledge {display:none}}
